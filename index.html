@@ -1,0 +1,771 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>eVoteConnect SA - Secure Online Voting</title>
+    <style type="text/css">
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #1e3c72;
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .accessibility-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .accessibility-btn {
+            background: #2a5298;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+        
+        .accessibility-btn:hover {
+            background: #1e3c72;
+            transform: translateY(-2px);
+        }
+        
+        /* Main Content Styles */
+        main {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            padding: 30px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .welcome-section h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .welcome-section p {
+            color: #555;
+            font-size: 1.1em;
+        }
+        
+        .card {
+            background: #f8faff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #2a5298;
+            box-shadow: 0 3px 10px rgba(42, 82, 152, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3:before {
+            content: "•";
+            color: #2a5298;
+            margin-right: 10px;
+            font-size: 1.5em;
+        }
+        
+        /* Ballot Styles */
+        .ballot-container {
+            margin: 30px 0;
+        }
+        
+        .party-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .party-option {
+            border: 1px solid #d1d9ff;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .party-option:hover {
+            border-color: #2a5298;
+            background-color: #f0f4ff;
+            box-shadow: 0 5px 15px rgba(42, 82, 152, 0.1);
+        }
+        
+        .party-option.selected {
+            border-color: #2a5298;
+            background-color: #e6eeff;
+            box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.3);
+        }
+        
+        .party-option input {
+            margin-right: 10px;
+        }
+        
+        .party-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 2px 5px rgba(30, 60, 114, 0.3);
+        }
+        
+        /* Form Styles */
+        input[type="text"] {
+            padding: 12px 15px;
+            border: 1px solid #d1d9ff;
+            border-radius: 6px;
+            width: 100%;
+            max-width: 300px;
+            margin: 5px 0;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.2);
+        }
+        
+        label {
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(30, 60, 114, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(30, 60, 114, 0.4);
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #5a6268, #6c757d);
+        }
+        
+        .btn-large {
+            padding: 15px 30px;
+            font-size: 18px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: modalAppear 0.3s ease;
+        }
+        
+        @keyframes modalAppear {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .modal-header h3 {
+            color: #1e3c72;
+            font-size: 1.4em;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #1e3c72;
+        }
+        
+        /* Results Dashboard */
+        .results-container {
+            margin-top: 30px;
+        }
+        
+        .party-result {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f8faff;
+            transition: transform 0.3s ease;
+        }
+        
+        .party-result:hover {
+            transform: translateX(5px);
+            background: #f0f4ff;
+        }
+        
+        .party-bar {
+            height: 25px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 4px;
+            margin: 0 15px;
+            transition: width 1s ease;
+            box-shadow: 0 2px 5px rgba(30, 60, 114, 0.3);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #1e3c72;
+            padding: 25px 0;
+            margin-top: 40px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.1);
+        }
+        
+        footer p {
+            margin: 5px 0;
+        }
+        
+        /* Accessibility Features */
+        .high-contrast {
+            background: black !important;
+            color: white !important;
+        }
+        
+        .high-contrast .card,
+        .high-contrast .party-option,
+        .high-contrast .modal-content {
+            background-color: #222 !important;
+            color: white !important;
+            border-color: white !important;
+        }
+        
+        .large-text {
+            font-size: 1.2em !important;
+        }
+        
+        .extra-large-text {
+            font-size: 1.5em !important;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .party-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .accessibility-controls {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="party-logo" style="margin-right: 15px;">IEC</div>
+                    <h1>eVoteConnect SA</h1>
+                </div>
+                <div class="accessibility-controls">
+                    <button id="contrast-btn" class="accessibility-btn">High Contrast</button>
+                    <button id="text-size-btn" class="accessibility-btn">Large Text</button>
+                    <button id="voice-assist-btn" class="accessibility-btn">Voice Assist</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <main>
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <h2>Welcome to South Africa's 2026 National Elections</h2>
+                <p>Cast your vote securely and conveniently with our new eVoteConnect SA system</p>
+            </section>
+
+            <!-- Voter Authentication Section -->
+            <section class="card">
+                <h3>Voter Authentication</h3>
+                <p>Please authenticate using your South African ID and the verification code sent to your registered device.</p>
+                <form id="auth-form">
+                    <div style="margin: 15px 0;">
+                        <label for="id-number">ID Number:</label>
+                        <input type="text" id="id-number" name="id-number" placeholder="Enter your 13-digit ID number" />
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <label for="otp">Verification Code:</label>
+                        <input type="text" id="otp" name="otp" placeholder="Enter 6-digit code" />
+                    </div>
+                    <button type="button" id="auth-btn" class="btn">Authenticate</button>
+                </form>
+            </section>
+
+            <!-- Ballot Section (Initially Hidden) -->
+            <section id="ballot-section" class="card" style="display: none;">
+                <h3>National Ballot - Select Your Party</h3>
+                <p>Please select one political party from the list below:</p>
+                
+                <div class="ballot-container">
+                    <div class="party-list" id="party-list">
+                        <!-- Parties will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="clear-selection" class="btn btn-secondary">Clear Selection</button>
+                    <button id="submit-vote" class="btn btn-large">Submit Vote</button>
+                </div>
+            </section>
+
+            <!-- Confirmation Modal -->
+            <div id="confirmation-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Confirm Your Vote</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <p>You have selected: <strong id="selected-party-name"></strong></p>
+                    <p>Are you sure you want to submit your vote? This action cannot be undone.</p>
+                    <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                        <button id="cancel-vote" class="btn btn-secondary">Cancel</button>
+                        <button id="confirm-vote" class="btn">Confirm Vote</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Dashboard (For Demo Only) -->
+            <section id="results-section" class="card">
+                <h3>Live Election Results</h3>
+                <p>Results update in real-time as votes are cast (Demo Mode):</p>
+                
+                <div class="results-container" id="results-container">
+                    <!-- Results will be dynamically loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Independent Electoral Commission of South Africa. All rights reserved.</p>
+            <p>eVoteConnect SA - Secure, Accessible, Real-Time Voting</p>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        // Political parties data
+        const parties = [
+            { id: 1, name: "African Christian Democratic Party (ACDP)", website: "www.acdp.org.za" },
+            { id: 2, name: "ActionSA", website: "www.actionsa.org.za/" },
+            { id: 3, name: "Al-Jama-ah (ALJAMA AH)", website: "www.aljama.co.za" },
+            { id: 4, name: "African National Congress (ANC)", website: "www.anc1912.org.za/" },
+            { id: 5, name: "African Transformation Movement (ATM)", website: "" },
+            { id: 6, name: "Build One South Africa (BOSA)", website: "" },
+            { id: 7, name: "Democratic Alliance (DA)", website: "" },
+            { id: 8, name: "Economic Freedom Fighters (EFF)", website: "" },
+            { id: 9, name: "Freedom Front Plus (FF Plus)", website: "" },
+            { id: 10, name: "Good Party (GOOD)", website: "" },
+            { id: 11, name: "Inkatha Freedom Party (IFP)", website: "" },
+            { id: 12, name: "National Coloured Congress (NCC)", website: "" },
+            { id: 13, name: "Patriotic Alliance (PA)", website: "" },
+            { id: 14, name: "Pan Africanist Congress of Azania (PAC)", website: "" },
+            { id: 15, name: "RISE Mzansi", website: "www.risemzansi.org/" },
+            { id: 16, name: "United Africans Transformation (UAT)", website: "" },
+            { id: 17, name: "uMkhonto weSizwe (MK)", website: "" },
+            { id: 18, name: "United Democratic Movement (UDM)", website: "" }
+        ];
+
+        // Voting results (for demo purposes)
+        let voteResults = {};
+        
+        // Initialize results with zero votes
+        parties.forEach(party => {
+            voteResults[party.id] = 0;
+        });
+
+        // Add some demo votes for visualization
+        voteResults[4] = 125; // ANC
+        voteResults[7] = 98;  // DA
+        voteResults[8] = 76;  // EFF
+        voteResults[11] = 45; // IFP
+        voteResults[9] = 32;  // FF Plus
+
+        // DOM Elements
+        const partyList = document.getElementById('party-list');
+        const ballotSection = document.getElementById('ballot-section');
+        const authBtn = document.getElementById('auth-btn');
+        const authForm = document.getElementById('auth-form');
+        const submitVoteBtn = document.getElementById('submit-vote');
+        const clearSelectionBtn = document.getElementById('clear-selection');
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const selectedPartyName = document.getElementById('selected-party-name');
+        const cancelVoteBtn = document.getElementById('cancel-vote');
+        const confirmVoteBtn = document.getElementById('confirm-vote');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const resultsSection = document.getElementById('results-section');
+        const resultsContainer = document.getElementById('results-container');
+        
+        // Accessibility controls
+        const contrastBtn = document.getElementById('contrast-btn');
+        const textSizeBtn = document.getElementById('text-size-btn');
+        const voiceAssistBtn = document.getElementById('voice-assist-btn');
+
+        // Current selection
+        let selectedPartyId = null;
+
+        // Initialize the application
+        function init() {
+            // Load parties into the ballot
+            loadParties();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Update results display
+            updateResultsDisplay();
+        }
+
+        // Load parties into the ballot
+        function loadParties() {
+            partyList.innerHTML = '';
+            
+            parties.forEach(party => {
+                const partyElement = document.createElement('div');
+                partyElement.className = 'party-option';
+                partyElement.innerHTML = `
+                    <input type="radio" name="party" id="party-${party.id}" value="${party.id}">
+                    <label for="party-${party.id}">
+                        <div class="party-logo">${party.name.substring(0, 2)}</div>
+                        <span>${party.name}</span>
+                    </label>
+                `;
+                
+                partyElement.addEventListener('click', () => {
+                    selectParty(party.id);
+                });
+                
+                partyList.appendChild(partyElement);
+            });
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Authentication
+            authBtn.addEventListener('click', authenticateVoter);
+            
+            // Voting actions
+            submitVoteBtn.addEventListener('click', showConfirmation);
+            clearSelectionBtn.addEventListener('click', clearSelection);
+            
+            // Modal actions
+            cancelVoteBtn.addEventListener('click', closeModal);
+            confirmVoteBtn.addEventListener('click', submitVote);
+            closeModalBtn.addEventListener('click', closeModal);
+            
+            // Accessibility controls
+            contrastBtn.addEventListener('click', toggleContrast);
+            textSizeBtn.addEventListener('click', toggleTextSize);
+            voiceAssistBtn.addEventListener('click', toggleVoiceAssist);
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === confirmationModal) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Select a party
+        function selectParty(partyId) {
+            // Clear previous selection
+            clearSelection();
+            
+            // Set new selection
+            selectedPartyId = partyId;
+            const partyElement = document.querySelector(`#party-${partyId}`).parentNode;
+            partyElement.classList.add('selected');
+            document.querySelector(`#party-${partyId}`).checked = true;
+        }
+
+        // Clear selection
+        function clearSelection() {
+            selectedPartyId = null;
+            document.querySelectorAll('.party-option').forEach(element => {
+                element.classList.remove('selected');
+            });
+            document.querySelectorAll('input[name="party"]').forEach(radio => {
+                radio.checked = false;
+            });
+        }
+
+        // Show confirmation modal
+        function showConfirmation() {
+            if (!selectedPartyId) {
+                alert('Please select a party before submitting your vote.');
+                return;
+            }
+            
+            const party = parties.find(p => p.id === selectedPartyId);
+            selectedPartyName.textContent = party.name;
+            confirmationModal.style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal() {
+            confirmationModal.style.display = 'none';
+        }
+
+        // Submit vote
+        function submitVote() {
+            if (!selectedPartyId) return;
+            
+            // In a real system, this would send the vote to a secure server
+            // For this demo, we'll just update the local results
+            voteResults[selectedPartyId]++;
+            
+            // Update results display
+            updateResultsDisplay();
+            
+            // Show success message
+            alert('Thank you! Your vote has been successfully submitted.');
+            
+            // Reset the form
+            closeModal();
+            clearSelection();
+            
+            // In a real system, we would log the user out or redirect
+            ballotSection.style.display = 'none';
+            authForm.reset();
+        }
+
+        // Authenticate voter (simplified for demo)
+        function authenticateVoter() {
+            const idNumber = document.getElementById('id-number').value;
+            const otp = document.getElementById('otp').value;
+            
+            // Simple validation for demo purposes
+            if (idNumber.length < 13) {
+                alert('Please enter a valid South African ID number.');
+                return;
+            }
+            
+            if (otp.length < 4) {
+                alert('Please enter the verification code sent to your device.');
+                return;
+            }
+            
+            // For demo, we'll just show the ballot
+            ballotSection.style.display = 'block';
+            alert('Authentication successful! You may now cast your vote.');
+        }
+
+        // Update results display
+        function updateResultsDisplay() {
+            resultsContainer.innerHTML = '';
+            
+            // Calculate total votes
+            const totalVotes = Object.values(voteResults).reduce((sum, votes) => sum + votes, 0);
+            
+            // Create result elements for each party
+            parties.forEach(party => {
+                const votes = voteResults[party.id];
+                const percentage = totalVotes > 0 ? (votes / totalVotes * 100).toFixed(1) : 0;
+                
+                const resultElement = document.createElement('div');
+                resultElement.className = 'party-result';
+                resultElement.innerHTML = `
+                    <div style="width: 200px; font-weight: 600;">${party.name}</div>
+                    <div style="width: 60px; text-align: right;">${votes}</div>
+                    <div class="party-bar" style="width: ${percentage}%"></div>
+                    <div style="width: 50px; text-align: right;">${percentage}%</div>
+                `;
+                
+                resultsContainer.appendChild(resultElement);
+            });
+        }
+
+        // Accessibility Functions
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+            if (document.body.classList.contains('high-contrast')) {
+                contrastBtn.textContent = 'Normal Contrast';
+            } else {
+                contrastBtn.textContent = 'High Contrast';
+            }
+        }
+        
+        function toggleTextSize() {
+            if (document.body.classList.contains('extra-large-text')) {
+                document.body.classList.remove('extra-large-text');
+                document.body.classList.remove('large-text');
+                textSizeBtn.textContent = 'Large Text';
+            } else if (document.body.classList.contains('large-text')) {
+                document.body.classList.remove('large-text');
+                document.body.classList.add('extra-large-text');
+                textSizeBtn.textContent = 'Extra Large Text';
+            } else {
+                document.body.classList.add('large-text');
+                textSizeBtn.textContent = 'Normal Text';
+            }
+        }
+        
+        function toggleVoiceAssist() {
+            // In a real implementation, this would toggle text-to-speech
+            alert('Voice assistance would be activated in a full implementation.');
+        }
+
+        // Initialize the application when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
